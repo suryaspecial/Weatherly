@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly | Weather Dashboard</title>
+    <!--favicon-->
+    <link rel="icon" type="image/png" href="images/favicon.png" sizes="96x96">
+     <!-- Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+        <!-- Google Fonts -->
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+
+    <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand" href="#home">
+            <span class="brand-icon">
+                <i class="bi bi-cloud-drizzle-fill"></i>
+            </span>
+            Weatherly
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarContent"
+            aria-controls="navbarContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <i class="bi bi-list"></i>
+
+        </button>
+
+
+        <!-- Navigation -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#weather">
+                        Weather
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#forecast">
+                        Forecast
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#recentSearches">
+                        Recent Searches
+                    </a>
+                </li>
+
+            </ul>
+
+
+
+        </div>
+
+    </div>
+
+</nav>
+    
+
+    <main>
+
+
+        <!-- =========================
+             HERO / SEARCH
+        ========================== -->
+
+        <section class="weather-section"
+            id="home">
+
+            <div class="container">
+
+
+                <div class="weather-heading text-center">
+
+                   
+
+                    <h1>
+                        Know your weather.
+                    </h1>
+
+                    <p class="lead">
+                        Search for a city and get real-time
+                        weather information.
+                    </p>
+
+                </div>
+
+
+                <!-- Search -->
+
+                <div class="search-wrapper">
+
+                    <div class="search-box">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="text"
+                            id="cityInput"
+                            placeholder="Search for a city..."
+                            autocomplete="off">
+
+                        <button
+                            class="btn btn-primary"
+                            id="searchBtn"
+                            type="button">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="location-btn"
+                        id="locationBtn"
+                        type="button">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                        Use my location
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- Loading -->
+
+                <div
+                    class="loading-state"
+                    id="loadingState">
+
+                    <div
+                        class="spinner-border"
+                        role="status">
+
+                    </div>
+
+                    <p>
+                        Getting weather information...
+                    </p>
+
+                </div>
+
+
+
+                <!-- Error -->
+
+                <div
+                    class="error-state"
+                    id="errorState">
+
+                    <i class="bi bi-exclamation-circle"></i>
+
+                    <p id="errorMessage">
+                        Unable to find weather information.
+                    </p>
+
+                </div>
+
+
+
+                <!-- Current Weather -->
+
+                <div
+                    class="current-weather"
+                    id="weather">
+
+
+                    <div class="weather-location">
+
+                        <div>
+
+                            <p class="location-label">
+                                CURRENT WEATHER
+                            </p>
+
+                            <h2 id="cityName">
+                                New York
+                            </h2>
+
+                            <p id="weatherDescription">
+                                Clear sky
+                            </p>
+
+                        </div>
+                       
+
+
+                    </div>
+
+
+
+                    <div class="weather-main">
+
+
+                        <div class="temperature">
+
+                            <span id="temperature">
+                                24
+                            </span>
+
+                          <span class="degree" id="temperatureUnit">
+                               °C
+                          </span>
+                        </div>
+
+
+                        <div class="weather-icon">
+
+                            <i
+                                class="bi bi-sun-fill"
+                                id="weatherIcon">
+                            </i>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Weather Details -->
+
+                    <div class="weather-details">
+
+
+                        <div class="weather-detail">
+
+                            <i class="bi bi-thermometer-half"></i>
+
+                            <div>
+
+                                <span>
+                                    Feels like
+                                </span>
+
+                                <strong id="feelsLike">
+                                    25°C
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-detail">
+
+                            <i class="bi bi-droplet-fill"></i>
+
+                            <div>
+
+                                <span>
+                                    Humidity
+                                </span>
+
+                                <strong id="humidity">
+                                    65%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-detail">
+
+                            <i class="bi bi-wind"></i>
+
+                            <div>
+
+                                <span>
+                                    Wind
+                                </span>
+
+                                <strong id="windSpeed">
+                                    12 km/h
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-detail">
+
+                            <i class="bi bi-eye-fill"></i>
+
+                            <div>
+
+                                <span>
+                                    Visibility
+                                </span>
+
+                                <strong id="visibility">
+                                    10 km
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             FORECAST
+        ========================== -->
+
+        <section
+            class="forecast-section"
+            id="forecast">
+
+            <div class="container">
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            WEATHER FORECAST
+                        </p>
+
+                        <h2>
+                            5-Day Forecast
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="row g-4"
+                    id="forecastContainer">
+
+                    <!-- Forecast cards will be
+                         generated using JavaScript -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             RECENT SEARCHES
+        ========================== -->
+
+        <section class="recent-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            SEARCH HISTORY
+                        </p>
+
+                        <h2>
+                            Recent Searches
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="clear-searches"
+                        id="clearSearches"
+                        type="button">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="recent-searches"
+                    id="recentSearches">
+
+                    <!-- Recent searches will
+                         appear here -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="container text-center">
+
+            <p>
+                © 2026 Weatherly.
+                Built with HTML, CSS, Bootstrap & JavaScript.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Custom JavaScript -->
+
+    <script src="main.js"></script>  
+</body>
+</html>
